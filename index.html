@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi Sabões</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            color: #b00;
+        }
+        header, footer {
+            background: #b00;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px #fbb;
+        }
+        nav {
+            margin: 20px 0;
+            text-align: center;
+        }
+        nav button {
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #fff;
+            color: #b00;
+            border: 2px solid #b00;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 1px 4px #fbb;
+            transition: background 0.2s;
+        }
+        nav button:hover {
+            background: #fbb;
+            color: #900;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px #fbb;
+        }
+        .hidden { display: none; }
+        .produtos {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .produtos img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #b00;
+            background: #fff;
+        }
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+            filter: grayscale(10%) brightness(1.1);
+        }
+        .redes-sociais a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #b00;
+            font-size: 1.5em;
+            transition: color 0.2s;
+        }
+        .redes-sociais a:hover {
+            color: #900;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #b00;
+            background: #fff;
+            color: #b00;
+        }
+        form button {
+            padding: 10px 20px;
+            background: #b00;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 1px 4px #fbb;
+            transition: background 0.2s;
+        }
+        form button:hover {
+            background: #900;
+        }
+        .admin-panel {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 1px 8px #fbb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="position:relative; height:80px;">
+            <h1 style="margin:0; padding-left:20px; font-size:2em; text-align:left; line-height:80px;">Multi Sabões</h1>
+            <div id="header-buttons" style="display:flex; justify-content:center; align-items:center; gap:20px; position:absolute; left:50%; transform:translateX(-50%); bottom:10px; z-index:10;">
+                <button id="btn-ir-home-logado" style="display:none; padding:8px 18px; border-radius:6px; border:2px solid #b00; background:#fff; color:#b00; font-weight:bold; box-shadow:0 2px 8px #fbb; cursor:pointer;">Página Inicial</button>
+                <button id="btn-voltar-home" style="display:none; padding:8px 18px; border-radius:6px; border:2px solid #b00; background:#fff; color:#b00; font-weight:bold; box-shadow:0 2px 8px #fbb; cursor:pointer;">Ir para o Login</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Home Livre -->
+        <section id="home-livre">
+            <h2>Bem-vindo ao nosso site!</h2>
+            <p>Conheça nossos produtos e serviços. Faça login para acessar mais recursos.</p>
+            <button onclick="showLogin()">Login</button>
+        </section>
+
+        <!-- Login -->
+        <section id="login" class="hidden">
+            <h2>Login</h2>
+            <form onsubmit="return fazerLogin(event)">
+                <input type="text" id="usuario" placeholder="Usuário" required>
+                <input type="password" id="senha" placeholder="Senha" required>
+                <button type="submit">Entrar</button>
+                <p id="login-erro" style="color:red; display:none;">Usuário ou senha incorretos.</p>
+            </form>
+        </section>
+
+        <!-- Home Logado -->
+        <section id="home-logado" class="hidden">
+            <h2>Bem-vindo, Bruno Abreu!</h2>
+            <p>
+                Nossa empresa é referência no mercado de sabões, oferecendo produtos de alta qualidade e atendimento personalizado. 
+                Com anos de experiência, buscamos sempre inovar e superar as expectativas dos nossos clientes.
+            </p>
+            <div class="produtos">
+                <img src="img/produto1.webp" alt="Produto 1">
+                <img src="img/produto2.webp" alt="Produto 2">
+                <img src="img/produto3.webp" alt="Produto 3">
+            </div>
+        </section>
+
+        <!-- Sobre Nós -->
+        <section id="sobre-nos" class="hidden">
+            <img src="img/logo.png" alt="Logo da Empresa" class="logo">
+            <h2>Sobre Nós</h2>
+            <p>
+                Fundada em 2010, a Empresa Multi Sabões nasceu do sonho de inovar o mercado nacional. 
+                Com dedicação e paixão, crescemos e conquistamos a confiança de milhares de clientes.
+                Nossa história é marcada por desafios, conquistas e, principalmente, pelo compromisso com a qualidade.
+            </p>
+            <p>
+                <em>
+                    "Agradecemos a todos que fazem parte dessa trajetória. Juntos, somos mais fortes!<br>
+                    Obrigado por confiar em nosso trabalho."
+                </em>
+            </p>
+        </section>
+
+        <!-- Contatos -->
+        <section id="contatos" class="hidden">
+            <h2>Contato</h2>
+            <form onsubmit="return false;">
+                <input type="text" placeholder="Assunto" required>
+                <input type="text" placeholder="Seu nome" required>
+                <input type="email" placeholder="Seu e-mail" required>
+                <textarea placeholder="Motivo do contato" rows="4" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+            <div class="redes-sociais" style="margin-top:20px;">
+                <a href="https://facebook.com" target="_blank" title="Facebook">📘</a>
+                <a href="https://instagram.com" target="_blank" title="Instagram">📸</a>
+                <a href="https://linktr.ee" target="_blank" title="Linktree">🌳</a>
+                <a href="https://wa.me/00000000000" target="_blank" title="WhatsApp">💬</a>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin-panel" class="hidden">
+            <!-- Botão Sair do Admin movido para o rodapé -->
+            <div class="admin-menu" style="margin-bottom:20px; text-align:center;">
+                <button onclick="mostrarAdminSecao('home-livre')">Home Livre</button>
+                <button onclick="mostrarAdminSecao('home-logado')">Home Logado</button>
+                <button onclick="mostrarAdminSecao('sobre-nos')">Sobre Nós</button>
+                <button onclick="mostrarAdminSecao('contatos')">Contatos</button>
+            </div>
+            <div id="admin-sections"></div>
+        </section>
+    </div>
+
+    <footer>
+    <nav id="footer-nav" class="hidden">
+            <button onclick="showSection('sobre-nos')">Sobre Nós</button>
+            <button onclick="showSection('contatos')">Contatos</button>
+        </nav>
+        <span id="footer-text">© 2024 Multi Sabões</span>
+    </footer>
+
+    <script>
+// --- Painel Admin dinâmico e persistente ---
+function renderizarAdminPanel() {
+    if (!window.ultimaSecaoAdmin) window.ultimaSecaoAdmin = localStorage.getItem('ultimaSecaoAdmin') || 'home-livre';
+    mostrarAdminSecao(window.ultimaSecaoAdmin);
+}
+
+function mostrarAdminSecao(secaoId) {
+    window.ultimaSecaoAdmin = secaoId;
+    localStorage.setItem('ultimaSecaoAdmin', secaoId);
+    const adminSections = document.getElementById('admin-sections');
+    if (!adminSections) return;
+    adminSections.innerHTML = '';
+    const conteudo = sessionStorage.getItem('conteudo_' + secaoId);
+    let clone;
+    if (conteudo) {
+        clone = document.createElement('section');
+        clone.id = 'admin-' + secaoId;
+        clone.innerHTML = conteudo;
+    } else {
+        const sec = document.getElementById(secaoId);
+        if (!sec) return;
+        clone = sec.cloneNode(true);
+        clone.classList.remove('hidden');
+        clone.id = 'admin-' + secaoId;
+    }
+    adminSections.appendChild(clone);
+    adicionarBotaoEdicao('admin-' + secaoId);
+}
+
+function adicionarBotaoEdicao(secaoId) {
+    const secao = document.getElementById(secaoId) || document.querySelector(`#${secaoId}`);
+    if (!secao) return;
+    if (secao.querySelector('.btn-editar')) return;
+    const btn = document.createElement('button');
+    btn.textContent = '✏️ Editar';
+    btn.className = 'btn-editar';
+    btn.style = 'float:right; margin:0 0 10px 10px; background:#e6e6f7; border:1px solid #b8b5e0; border-radius:5px; cursor:pointer; color:#3a3557; font-weight:bold;';
+    btn.onclick = function() { editarSecao(secaoId); };
+    secao.insertBefore(btn, secao.firstChild);
+}
+
+function editarSecao(secaoId) {
+    const secao = document.getElementById(secaoId) || document.querySelector(`#${secaoId}`);
+    const btnEditar = secao.querySelector('.btn-editar');
+    if (btnEditar) btnEditar.remove();
+    const conteudoOriginal = Array.from(secao.childNodes).filter(n=>n.nodeType!==1||!n.classList.contains('btn-editar'))
+        .map(n=>n.outerHTML||n.textContent).join('');
+    secao.setAttribute('data-conteudo-original', conteudoOriginal);
+    secao.innerHTML = '';
+    const textarea = document.createElement('textarea');
+    textarea.style.width = '100%';
+    textarea.style.minHeight = '120px';
+    textarea.value = conteudoOriginal.trim();
+    secao.appendChild(textarea);
+    const btnSalvar = document.createElement('button');
+    btnSalvar.textContent = 'Salvar';
+    btnSalvar.style = 'margin:10px 10px 0 0; background:#b8b5e0; color:#fff; border:none; border-radius:6px; font-weight:bold;';
+    btnSalvar.onclick = function() {
+        secao.innerHTML = textarea.value;
+        adicionarBotaoEdicao(secaoId);
+        if (secaoId.startsWith('admin-')) {
+            const idNormal = secaoId.replace('admin-','');
+            const secNormal = document.getElementById(idNormal);
+            if (secNormal) {
+                secNormal.innerHTML = textarea.value;
+            }
+            sessionStorage.setItem('conteudo_' + idNormal, textarea.value);
+        }
+    };
+    const btnCancelar = document.createElement('button');
+    btnCancelar.textContent = 'Cancelar';
+    btnCancelar.style = 'margin:10px 0 0 0; background:#e6e6f7; color:#3a3557; border:none; border-radius:6px; font-weight:bold;';
+    btnCancelar.onclick = function() {
+        secao.innerHTML = secao.getAttribute('data-conteudo-original');
+        adicionarBotaoEdicao(secaoId);
+    };
+    secao.appendChild(btnSalvar);
+    secao.appendChild(btnCancelar);
+}
+
+function aplicarAlteracoesSalvas() {
+    ['home-livre','home-logado','sobre-nos','contatos'].forEach(function(id) {
+        const conteudo = sessionStorage.getItem('conteudo_' + id);
+        if (conteudo) {
+            const sec = document.getElementById(id);
+            if (sec) sec.innerHTML = conteudo;
+        }
+    });
+}
+
+// --- Navegação dinâmica e persistente ---
+function showSection(sectionId) {
+    ['home-livre', 'login', 'home-logado', 'sobre-nos', 'contatos', 'admin-panel'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById(sectionId).classList.remove('hidden');
+    document.getElementById('footer-nav').classList.toggle('hidden', !['home-logado','sobre-nos','contatos'].includes(sectionId));
+    // Botões do cabeçalho
+    const btnVoltar = document.getElementById('btn-voltar-home');
+    const btnIrHome = document.getElementById('btn-ir-home-logado');
+    if (sectionId === 'home-livre') {
+        btnVoltar.style.display = 'none';
+        btnIrHome.style.display = 'none';
+    } else if (sectionId === 'home-logado') {
+        btnVoltar.style.display = 'block';
+        btnIrHome.style.display = 'none';
+    } else if (['sobre-nos','contatos','admin-panel'].includes(sectionId)) {
+        btnVoltar.style.display = 'block';
+        btnIrHome.style.display = 'block';
+    } else {
+        btnVoltar.style.display = 'none';
+        btnIrHome.style.display = 'none';
+    }
+    if(sectionId !== 'admin-panel') {
+        localStorage.setItem('ultimaSecao', sectionId);
+    }
+}
+
+function showLogin() {
+    showSection('login');
+}
+
+function fazerLogin(event) {
+    event.preventDefault();
+    const usuario = document.getElementById('usuario').value;
+    const senha = document.getElementById('senha').value;
+    if (usuario === 'admin' && senha === '123456') {
+        showSection('home-logado');
+    } else {
+        document.getElementById('login-erro').style.display = 'block';
+    }
+    return false;
+}
+
+function checkAdminAccess() {
+    const path = window.location.pathname.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
+    if (path.endsWith('/admin') || hash === '#admin') {
+        showSection('admin-panel');
+        document.getElementById('footer-nav').classList.add('hidden');
+        setTimeout(ativarModoAdmin, 100);
+    }
+}
+
+let modoAdmin = false;
+function ativarModoAdmin() {
+    modoAdmin = true;
+    aplicarAlteracoesSalvas();
+    renderizarAdminPanel();
+}
+
+// Inicialização
+window.onload = function() {
+    aplicarAlteracoesSalvas();
+    let secao = localStorage.getItem('ultimaSecao') || 'home-livre';
+    const path = window.location.pathname.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
+    if (path.endsWith('/admin') || hash === '#admin') {
+        secao = localStorage.getItem('ultimaSecaoAdmin') || 'home-livre';
+        showSection('admin-panel');
+        document.getElementById('footer-nav').classList.add('hidden');
+        setTimeout(ativarModoAdmin, 100);
+    } else {
+        showSection(secao);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    const btnVoltar = document.getElementById('btn-voltar-home');
+    if (btnVoltar) {
+        btnVoltar.onclick = function() {
+            if (modoAdmin) {
+                showSection('home-logado');
+            } else {
+                showSection('home-livre');
+            }
+        };
+    }
+    const btnIrHome = document.getElementById('btn-ir-home-logado');
+    if (btnIrHome) {
+        btnIrHome.onclick = function() {
+            showSection('home-logado');
+        };
+    }
+});
+window.addEventListener('popstate', function() { aplicarAlteracoesSalvas(); });
+window.addEventListener('hashchange', function() { aplicarAlteracoesSalvas(); });
+</script>
+</body>
+</html>
